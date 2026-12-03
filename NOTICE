@@ -1,0 +1,7 @@
+tossi-anaf-registry
+
+Based on the A2A-T Registry Center (project-openan, https://github.com/project-openan/registry-center),
+Copyright (c) 2026 Huawei Technologies Co., Ltd., licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified by the TOSSI Foundation for Tossi ANAF (Autonomous Network Agentic Framework): renamed and adapted to run
+with the TOSSI agents. The original copyright and licence notices in the source files are kept.

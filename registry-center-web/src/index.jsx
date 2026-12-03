@@ -1,0 +1,87 @@
+// Copyright (c) 2026 Huawei Technologies Co., Ltd.
+// All Rights Reserved.
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+//    Licensed under the Apache License, Version 2.0 (the "License"); you may
+//    not use this file except in compliance with the License. You may obtain
+//    a copy of the License at
+//
+//         http://www.apache.org/licenses/LICENSE-2.0
+//
+//    Unless required by applicable law or agreed to in writing, software
+//    distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+//    WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+//    License for the specific language governing permissions and limitations
+//    under the License.
+
+/**
+ * Portal plugin entry — exports the Registry Center as a pure content
+ * component. The Portal shell provides navigation / auth / theme / i18n
+ * via PortalContext; this component only renders the agent registry itself.
+ *
+ * Loaded by the TOSSI Portal as a UMD bundle (local or remote mode).
+ */
+import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import { usePortalContext } from '@tossi/portal-sdk';
+import { ErrorBoundary } from '@/components/common/error_boundary/index.jsx';
+import AgentRegistry from '@/components/registry_center/index.jsx';
+import en from './locales/en.json';
+import zh from './locales/zh.json';
+
+// Merge this plugin's locale resources into the Portal's GLOBAL i18next instance.
+//
+// IMPORTANT: react-i18next does NOT export the i18next instance (.i18next is
+// undefined), so we get the instance from the Portal's context global —
+// window.__TOSSI_PORTAL_CONTEXT__.i18n is the exact same singleton that the
+// Portal initialized with initReactI18next and that useTranslation() resolves
+// against. The merge runs on first render (after the Portal context is set),
+// not at module load, guaranteeing ordering.
+let i18nMerged = false;
+
+function registerPluginI18n() {
+    if (i18nMerged) return;
+    try {
+        const i18n =
+            (typeof window !== 'undefined' && window.__TOSSI_PORTAL_CONTEXT__ && window.__TOSSI_PORTAL_CONTEXT__.i18n) ||
+            null;
+        if (!i18n || typeof i18n.addResourceBundle !== 'function') return;
+        if (i18n.exists('registry.title')) {
+            i18nMerged = true;
+            return;
+        }
+        i18n.addResourceBundle('en', 'translation', en, true, true);
+        i18n.addResourceBundle('zh', 'translation', zh, true, true);
+        i18nMerged = true;
+    } catch { /* i18n unavailable — labels fall back to keys */ }
+}
+
+export default function RegistryCenterPlugin() {
+    const { theme, api, i18n } = usePortalContext();
+
+    // Merge locale resources on first render (Portal context guaranteed present).
+    useEffect(() => {
+        if (i18n) {
+            try {
+                if (!i18n.exists('registry.title')) {
+                    i18n.addResourceBundle('en', 'translation', en, true, true);
+                    i18n.addResourceBundle('zh', 'translation', zh, true, true);
+                }
+                i18nMerged = true;
+            } catch { /* ignore */ }
+        } else {
+            registerPluginI18n();
+        }
+    }, [i18n]);
+
+    const isDark = theme.isDark;
+
+    return (
+        <div className="h-full w-full relative z-10 visible animate-in">
+            <ErrorBoundary>
+                <AgentRegistry isDark={isDark} api={api} />
+            </ErrorBoundary>
+        </div>
+    );
+}
