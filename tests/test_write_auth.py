@@ -1,5 +1,4 @@
-# Copyright (c) 2026 Huawei Technologies Co., Ltd.
-# All Rights Reserved.
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
 #
 # SPDX-License-Identifier: Apache-2.0
 

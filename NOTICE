@@ -5,3 +5,9 @@ Copyright (c) 2026 Huawei Technologies Co., Ltd., licensed under the Apache Lice
 
 Modified by the TOSSI Foundation for Tossi ANAF (Autonomous Network Agentic Framework): renamed and adapted to run
 with the TOSSI agents. The original copyright and licence notices in the source files are kept.
+
+Files written by the TOSSI Foundation carry its copyright line (SPDX-FileCopyrightText: 2026 TOSSI
+Foundation) and are licensed under the Apache License, Version 2.0. Upstream files keep their original
+notices; every change is recorded in the git history.
+
+TOSSI ANAF is not affiliated with or endorsed by Huawei Technologies, ZTE or the OpenAN project.
